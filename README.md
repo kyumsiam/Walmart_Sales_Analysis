@@ -14,16 +14,6 @@ The objective is to solve practical retail business problems while demonstrating
 
 ---
 
-## 🛠️ Tech Stack
-
-- **SQL** – Business analysis and insight generation  
-- **PostgreSQL** – Relational database management  
-- **Python (Pandas, NumPy)** – Data cleaning and preprocessing  
-- **VS Code** – Development environment  
-- **Kaggle** – Dataset sourcing  
-- **Git & GitHub** – Version control and project documentation  
-
----
 
 ## 🔄 Project Workflow
 
@@ -51,6 +41,14 @@ The objective is to solve practical retail business problems while demonstrating
 
 
 ## Used Tools : Python,SQL 
+
+- **SQL** – Business analysis and insight generation  
+- **PostgreSQL** – Relational database management  
+- **Python (Pandas, NumPy)** – Data cleaning and preprocessing  
+- **VS Code** – Development environment  
+- **Kaggle** – Dataset sourcing  
+- **Git & GitHub** – Version control and project documentation  
+
 
 ---
 
@@ -105,9 +103,7 @@ CREATE TABLE walmart (
 
 # Business Problems and Solutions
 
-## Objective: Analyze payment methods and total quantity sold.
-
-1. What are the different payment methods, number of transactions, and quantity sold?
+## 1. What are the different payment methods, number of transactions, and quantity sold?
 ``` sql 
 SELECT 
     payment_method,
@@ -116,9 +112,8 @@ SELECT
 FROM walmart
 GROUP BY payment_method;
 ```
-## Objective: Identify the highest-rated category in each branch.
 
-2. Which product category has the highest average rating in each branch?
+## 2. Which product category has the highest average rating in each branch?
 ``` sql
 SELECT *
 FROM (
@@ -132,9 +127,8 @@ FROM (
 )
 WHERE rank = 1;
 ```
-## Objective: Determine the busiest day for each branch.
 
-3. Which day has the highest number of transactions per branch?
+## 3. Which day has the highest number of transactions per branch?
 ``` sql
 SELECT *
 FROM (
@@ -148,9 +142,8 @@ FROM (
 )
 WHERE rank = 1;
 ```
-## Objective: Calculate total quantity sold per payment method.
 
-4. How many items are sold using each payment method?
+## 4. How many items are sold using each payment method?
 ``` sql
 SELECT 
     payment_method,
@@ -158,9 +151,8 @@ SELECT
 FROM walmart
 GROUP BY payment_method;
 ```
-## Objective: Analyze customer ratings by city and category.
 
-5. What are the average, minimum, and maximum ratings for each category in every city?
+## 5. What are the average, minimum, and maximum ratings for each category in every city?
 ``` sql
 SELECT 
     city,
@@ -171,9 +163,8 @@ SELECT
 FROM walmart
 GROUP BY city, category;
 ```
-## Objective: Evaluate revenue and profit by category.
 
-6. Which categories generate the highest revenue and profit?
+## 6. Which categories generate the highest revenue and profit?
 ``` sql
 SELECT 
     category,
@@ -183,9 +174,8 @@ FROM walmart
 GROUP BY category
 ORDER BY profit DESC;
 ```
-## Objective: Identify preferred payment methods by branch.
 
-7. What is the most commonly used payment method in each branch?
+## 7. What is the most commonly used payment method in each branch?
 ``` sql
 WITH cte AS (
     SELECT 
@@ -200,9 +190,8 @@ SELECT *
 FROM cte
 WHERE rank = 1;
 ```
-## Objective: Analyze sales distribution across time shifts.
 
-8. How do sales vary by time of day (Morning, Afternoon, Evening)?
+## 8. How do sales vary by time of day (Morning, Afternoon, Evening)?
 ``` sql
 SELECT
     branch,
@@ -216,9 +205,8 @@ FROM walmart
 GROUP BY branch, day_time
 ORDER BY branch, total_invoices DESC;
 ```
-## Objective: Identify branches with declining revenue year-over-year.
 
-9. Which 5 branches have the highest revenue decrease from 2022 to 2023?
+## 9. Which 5 branches have the highest revenue decrease from 2022 to 2023?
 ``` sql
 WITH revenue_2022 AS (
     SELECT 
@@ -252,7 +240,7 @@ ORDER BY revenue_decrease_ratio DESC
 LIMIT 5;
 ```
 
-# Findings and Conclusion
+## Findings and Conclusion
 
 Payment preferences differ significantly across branches
 
